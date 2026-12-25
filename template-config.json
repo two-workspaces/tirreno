@@ -5,7 +5,7 @@
    "name": "tirreno",
    "icon": "https://raw.githubusercontent.com/two-workspaces/tirreno/main/icon.svg",
    "source": {
-    "image": "ghcr.io/two-workspaces/tirreno:13801c1"
+    "image": "ghcr.io/two-workspaces/tirreno:ad42865"
    },
    "build": {},
    "deploy": {
@@ -97,7 +97,7 @@
     "requiredMountPath": "/var/lib/postgresql/data",
     "restartPolicyType": "ON_FAILURE",
     "restartPolicyMaxRetries": 10,
-    "startCommand": "/bin/sh -c 'm=$(cat /sys/fs/cgroup/memory.max 2>/dev/null); case \"$m\" in \"\"|max) m=$(($(sed -n \"s/^MemTotal: *\\([0-9]*\\).*/\\1/p\" /proc/meminfo) * 1024));; esac; sb=$((m / 1048576 / 8)); [ $sb -gt 128 ] && sb=128; [ $sb -lt 32 ] && sb=32; exec docker-entrypoint.sh postgres -c shared_buffers=${sb}MB -c max_wal_size=256MB'"
+    "startCommand": "/bin/sh -c 'm=$(cat /sys/fs/cgroup/memory.max 2>/dev/null); case \"$m\" in \"\"|max) m=$(($(sed -n \"s/^MemTotal: *\\([0-9]*\\).*/\\1/p\" /proc/meminfo) * 1024));; esac; sb=$((m / 1048576 / 8)); [ $sb -gt 128 ] && sb=128; [ $sb -lt 32 ] && sb=32; exec docker-entrypoint.sh postgres -c shared_buffers=${sb}MB -c max_wal_size=256MB -c synchronous_commit=off'"
    },
    "volumeMounts": {
     "754c0a83-ce5d-44ef-adb0-16bed90f7dcf": {

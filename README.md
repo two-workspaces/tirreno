@@ -51,11 +51,13 @@ curl https://YOUR-DOMAIN/sensor/ \
 
 **Scores.** 99 is the most trusted and 0 the least. A new user has a score after the next run of the jobs; `CRON_MINUTES` sets how often they run. Weights, and what happens to users with a low score, are on the **Rules** page. Your own rules go into `rules/custom` on the volume.
 
-**What is sent out.** By default, nothing. Country, VPN, Tor and data centre checks need tirreno's paid enrichment service: if you enter its key on the API page, the kinds of data you tick there (IP addresses, and emails, phone numbers and domains if you collect them) go to api.tirreno.com. Without a key the rules based on them don't fire. The update check on the Settings page asks the same server, only when you press it.
+**What is sent out.** By default, nothing. Country, VPN, Tor and data centre checks need tirreno's paid enrichment service: if you enter its key on the API page, the kinds of data you tick there (IP addresses, and emails, phone numbers and domains if you collect them) go to api.tirreno.com. Without a key the rules based on them don't fire. The update check on the Settings page asks the same server, only when you press it. The console's pages load a font from Google in your browser.
 
 **Custom domain.** Add it to the tirreno service, then put it in `SITE`.
 
 **Storage.** tirreno's authors count about 3 GB in Postgres per million events. On the **Settings** page you can have old events deleted.
+
+**Memory.** Measured on Railway: at rest tirreno and Postgres use less than 0.1 GB each. With a 0.5 GB limit on both, 20 senders and 10 console readers at once were served without an error or a restart, at about 11 events a second, and neither service went above 0.17 GB. With 1 GB it was about 17 a second. Events that arrive faster wait for each other, so send them from a background job if your pages must not wait. To be faster, Postgres confirms an event just before it is on the disk: a crash can lose the last moment, a redeploy doesn't.
 
 **Backups.** Turn on [volume backups](https://docs.railway.com/volumes/backups) for Postgres, which holds the events and accounts, and keep a copy of `PEPPER`: without it no password works.
 
