@@ -1,0 +1,145 @@
+{
+ "buckets": {},
+ "services": {
+  "cc7e2753-a29a-41a6-b8fa-824af362b695": {
+   "name": "tirreno",
+   "icon": "https://raw.githubusercontent.com/two-workspaces/tirreno/main/icon.svg",
+   "source": {
+    "image": "ghcr.io/two-workspaces/tirreno:c6572c6"
+   },
+   "build": {},
+   "deploy": {
+    "startCommand": null,
+    "healthcheckPath": "/healthz",
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10,
+    "requiredMountPath": "/var/www/html/assets"
+   },
+   "networking": {
+    "serviceDomains": {
+     "<hasDomain>:8080": {
+      "port": 8080
+     }
+    },
+    "tcpProxies": {}
+   },
+   "volumeMounts": {
+    "5202b112-ef8c-4adf-8451-5f0f54699959": {
+     "mountPath": "/var/www/html/assets"
+    }
+   },
+   "variables": {
+    "ADMIN_EMAIL": {
+     "defaultValue": "admin@example.com",
+     "description": "Email you sign in with. Set your own before deploying; read once, when the account is created.",
+     "isOptional": false
+    },
+    "ADMIN_PASSWORD": {
+     "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+     "description": "Generated password for ADMIN_EMAIL. Changing it here and redeploying sets a new password and signs the account out.",
+     "isOptional": false
+    },
+    "RULES_PRESET": {
+     "defaultValue": "account-takeover",
+     "description": "Rules to start with: account-takeover, account-registration, api-protection, bot-detection, content-spam, credential-stuffing, fraud-prevention, insider-threat, multi-accounting, promo-abuse, or default (every rule off). Read once; change it later on the Rules page.",
+     "isOptional": false
+    },
+    "SITE": {
+     "defaultValue": "${{RAILWAY_PUBLIC_DOMAIN}}",
+     "description": "Domain the console opens on, without https://. For a custom domain, enter it here; several are separated by commas.",
+     "isOptional": false
+    },
+    "ALLOW_EMAIL_PHONE": {
+     "defaultValue": "false",
+     "description": "true shows the pages for the emailAddress and phoneNumber your app sends. They are stored either way.",
+     "isOptional": false
+    },
+    "CRON_MINUTES": {
+     "defaultValue": "5",
+     "description": "How often scores are worked out: every 1, 2, 5 or 10 minutes.",
+     "isOptional": false
+    },
+    "DATABASE_URL": {
+     "defaultValue": "${{Postgres.DATABASE_URL}}",
+     "description": "Postgres on the private network; leave as is.",
+     "isOptional": false
+    },
+    "PEPPER": {
+     "defaultValue": "${{secret(64, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+     "description": "Generated secret mixed into every stored password. Keep a copy and never change it.",
+     "isOptional": false
+    },
+    "PORT": {
+     "defaultValue": "8080",
+     "description": "Port the web server listens on; leave as is.",
+     "isOptional": false
+    },
+    "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+     "defaultValue": "30",
+     "description": "Time for open requests and a running job to finish before a redeploy.",
+     "isOptional": false
+    },
+    "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+     "defaultValue": "600",
+     "description": "Time for a first deploy to wait for Postgres and install.",
+     "isOptional": false
+    }
+   }
+  },
+  "4eada9d3-eb2a-43bc-849e-e3b5c9349863": {
+   "icon": "https://devicons.railway.com/i/postgresql.svg",
+   "name": "Postgres",
+   "build": {},
+   "source": {
+    "image": "postgres:17.12-alpine"
+   },
+   "deploy": {
+    "requiredMountPath": "/var/lib/postgresql/data",
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10,
+    "startCommand": "/bin/sh -c 'm=$(cat /sys/fs/cgroup/memory.max 2>/dev/null); case \"$m\" in \"\"|max) m=$(($(sed -n \"s/^MemTotal: *\\([0-9]*\\).*/\\1/p\" /proc/meminfo) * 1024));; esac; sb=$((m / 1048576 / 8)); [ $sb -gt 128 ] && sb=128; [ $sb -lt 32 ] && sb=32; exec docker-entrypoint.sh postgres -c shared_buffers=${sb}MB -c max_wal_size=256MB'"
+   },
+   "volumeMounts": {
+    "754c0a83-ce5d-44ef-adb0-16bed90f7dcf": {
+     "mountPath": "/var/lib/postgresql/data"
+    }
+   },
+   "networking": {
+    "serviceDomains": {},
+    "tcpProxies": {}
+   },
+   "variables": {
+    "POSTGRES_USER": {
+     "defaultValue": "tirreno",
+     "description": "Database user; leave as is.",
+     "isOptional": false
+    },
+    "POSTGRES_PASSWORD": {
+     "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+     "description": "Generated database password. Set when the volume is empty; changing it here later doesn't change the database.",
+     "isOptional": false
+    },
+    "POSTGRES_DB": {
+     "defaultValue": "tirreno",
+     "description": "Database name; leave as is.",
+     "isOptional": false
+    },
+    "PGDATA": {
+     "defaultValue": "/var/lib/postgresql/data/pgdata",
+     "description": "Data directory on the volume; leave as is.",
+     "isOptional": false
+    },
+    "DATABASE_URL": {
+     "defaultValue": "postgresql://${{POSTGRES_USER}}:${{POSTGRES_PASSWORD}}@${{RAILWAY_PRIVATE_DOMAIN}}:5432/${{POSTGRES_DB}}",
+     "description": "Connection URL on the private network; leave as is.",
+     "isOptional": false
+    },
+    "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+     "defaultValue": "60",
+     "description": "Time for Postgres to shut down cleanly.",
+     "isOptional": false
+    }
+   }
+  }
+ }
+}

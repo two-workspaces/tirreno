@@ -1,0 +1,7 @@
+{
+  "name": "tirreno",
+  "short_name": "tirreno",
+  "description": "Security analytics: user risk scores, account takeover, bots and fraud",
+  "category": "Analytics",
+  "image": "https://raw.githubusercontent.com/two-workspaces/tirreno/main/icon.svg"
+}
