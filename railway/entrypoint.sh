@@ -8,6 +8,11 @@ is_number() { case "$1" in '' | *[!0-9]*) return 1 ;; *) return 0 ;; esac; }
 app=/var/www/html
 kit=/opt/railway
 
+# Railway's image unpacking can bring back files a later layer deleted: tirreno's installer, and
+# the Apache module that doesn't go together with PHP (seen on 2026-12-25).
+rm -rf "$app/install" /etc/cron.d/tirreno-cron
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
+
 is_number "${PORT:-}" || export PORT=8080
 # An empty variable means "not set".
 for name in ADMIN_EMAIL ADMIN_PASSWORD ALLOW_EMAIL_PHONE CRON_MINUTES DATABASE_URL DEBUG ENRICHMENT_API \
@@ -82,8 +87,7 @@ SITE=$(echo "${SITE:-${RAILWAY_PUBLIC_DOMAIN:-}}" | tr -d ' ' | tr ',' '\n' | se
 export SITE
 case "${CRON_MINUTES:=5}" in 1 | 2 | 5 | 10) ;; *) hold "CRON_MINUTES has to be 1, 2, 5 or 10." ;; esac
 
-# ---- files. Railway's image unpacking can bring back files a later layer deleted.
-rm -rf "$app/install"
+# ---- files
 [ -n "${RAILWAY_ENVIRONMENT_ID:-}" ] && [ -z "${RAILWAY_VOLUME_MOUNT_PATH:-}" ] &&
 	log "no volume at $app/assets: custom rules, pages, lists and log files are lost on a redeploy. Events and accounts are in Postgres."
 # The volume is mounted over assets/. What tirreno ships there is brought up to date; files you
