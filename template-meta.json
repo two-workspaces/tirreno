@@ -4,5 +4,6 @@
   "description": "Security analytics: user risk scores, account takeover, bots and fraud",
   "category": "Analytics",
   "image": "https://raw.githubusercontent.com/two-workspaces/tirreno/main/icon.svg",
-  "id": "0b0b4c62-2474-4b36-8180-0f15e7f39a4c"
+  "id": "0b0b4c62-2474-4b36-8180-0f15e7f39a4c",
+  "published": true
 }
