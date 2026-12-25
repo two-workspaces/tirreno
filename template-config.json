@@ -5,7 +5,7 @@
    "name": "tirreno",
    "icon": "https://raw.githubusercontent.com/two-workspaces/tirreno/main/icon.svg",
    "source": {
-    "image": "ghcr.io/two-workspaces/tirreno:c6572c6"
+    "image": "ghcr.io/two-workspaces/tirreno:13801c1"
    },
    "build": {},
    "deploy": {

@@ -1,6 +1,14 @@
 <?php
-// Runs before every page. tirreno has no limit on wrong passwords, so an address (an IPv6 /64)
-// gets ten failed sign-ins per ten minutes and then has to wait.
+// Runs before every page.
+
+// The public address has no port in it, but Apache listens on 8080, and tirreno would put that
+// port into every redirect.
+if (!preg_match('/:[0-9]+$/', $_SERVER['HTTP_HOST'] ?? '')) {
+    $_SERVER['SERVER_PORT'] = ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' ? '443' : '80';
+}
+
+// tirreno has no limit on wrong passwords, so an address (an IPv6 /64) gets ten failed sign-ins
+// per ten minutes and then has to wait.
 (static function (): void {
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($_POST['email'], $_POST['password'])) {
         return;
